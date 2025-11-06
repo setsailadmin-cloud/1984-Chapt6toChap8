@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1984 Part I: Chapters VI-VIII - Reading Questions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #b8a5d6 0%, #9b89c7 100%);
+            padding: 40px 30px;
+            text-align: center;
+            border-bottom: 3px solid #7ba3d1;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            font-style: italic;
+            color: white;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            border: 2px solid #d4c5e8;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .section:hover {
+            border-color: #9b89c7;
+            box-shadow: 0 5px 15px rgba(155, 137, 199, 0.3);
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, #e8e0f5 0%, #d4c5e8 100%);
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s ease;
+        }
+
+        .section-header:hover {
+            background: linear-gradient(135deg, #d4c5e8 0%, #c5b3df 100%);
+        }
+
+        .section-header h2 {
+            font-size: 1.5em;
+            color: #6b5b8e;
+        }
+
+        .toggle-icon {
+            font-size: 1.5em;
+            color: #7ba3d1;
+            transition: transform 0.3s ease;
+        }
+
+        .section.active .toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        .section-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            background: #fafafa;
+        }
+
+        .section.active .section-content {
+            max-height: 3000px;
+        }
+
+        .question-item {
+            padding: 20px;
+            border-bottom: 1px solid #e8e0f5;
+            background: white;
+        }
+
+        .question-item:last-child {
+            border-bottom: none;
+        }
+
+        .question {
+            font-weight: bold;
+            color: #6b5b8e;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .answer {
+            color: #555;
+            padding-left: 20px;
+            font-style: italic;
+            display: none;
+            margin-top: 10px;
+            line-height: 1.8;
+            border-left: 3px solid #7ba3d1;
+            padding-left: 15px;
+            background: #f0f4f8;
+            padding: 15px;
+            border-radius: 5px;
+        }
+
+        .answer.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal-btn {
+            background: #7ba3d1;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .reveal-btn:hover {
+            background: #5a8bc4;
+            transform: scale(1.05);
+        }
+
+        .literary-concept {
+            background: linear-gradient(135deg, #e8f4f8 0%, #d4e8f0 100%);
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 30px;
+            border: 2px solid #7ba3d1;
+        }
+
+        .literary-concept h2 {
+            color: #4a7ba7;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+        }
+
+        .literary-concept h3 {
+            color: #5a8bc4;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .example-box {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #9b89c7;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .example-box strong {
+            color: #6b5b8e;
+        }
+
+        footer {
+            background: #e8e0f5;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .chapter-badge {
+            display: inline;
+            color: #999;
+            font-size: 0.9em;
+            font-style: italic;
+            font-weight: normal;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>1984</h1>
+            <p class="subtitle">Reading Questions: Part I, Chapters VI-VIII</p>
+            <p style="margin-top: 10px; font-size: 0.9em; color: white;">by George Orwell</p>
+        </header>
+
+        <div class="content">
+            <!-- Theme & Ideology Section -->
+            <div class="section active">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2>🎭 Theme & Ideology</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="question-item">
+                        <div class="question">
+                            According to the Party, what is the most harmful part of the sex act?
+                            <span class="chapter-badge">Chapter VI</span>
+                        </div>
+                        <button class="reveal-btn" onclick="toggleAnswer(this)">Reveal Answer</button>
+                        <div class="answer">
+                            The narrator explains that, to the party, "eroticism" was the enemy. For the partners in the couple to love or desire one another would entice them to form a loyalty to one another that could compete with their individual loyalties to the Party.
+                        </div>
+                    </div>
+
+                    <div class="question-item">
+                        <div class="question">
+                            What has Winston come to want most about sex? What is the significance of this?
+                            <span class="chapter-badge">Chapter VI</span>
+                        </div>
+                        <button class="reveal-btn" onclick="toggleAnswer(this)">Reveal Answer</button>
+                        <div class="answer">
+                            Winston no longer seems to want the intimacy—instead, he wants to "break down that wall of virtue" with another Party member. In other words, sex has become not a mutual act, but an individual act of selfishness. The Party has succeeded in curing its members of the desire for interpersonal relationships. Even Winston's coupling with Julia will be, at least at first, self-centered.
+                        </div>
+                    </div>
+
+                    <div class="question-item">
+                        <div class="question">
+                            Why are the Party's statistics meaningless?
+                            <span class="chapter-badge">Chapter VII</span>
+                        </div>
+                        <button class="reveal-btn" onclick="toggleAnswer(this)">Reveal Answer</button>
+                        <div class="answer">
+                            As Winston well knows, given his job, the Party has no outside source verifying its information. Daily, this information changes to meet current political needs.
+                        </div>
+                    </div>
+
+                    <div class="question-item">
+                        <div class="question">
+                            What, to the proles, is a "serious piece of news"?
+                            <span class="chapter-badge">Chapter VIII</span>
+                        </div>
+                        <button class="reveal-btn" onclick="toggleAnswer(this)">Reveal Answer</button>
+                        <div class="answer">
+                            The lotto results. The Party has devised sufficient distractions to keep the proles from realizing their own captivity. By giving them a pastime with the lotto, the Party has enriched its own tax revenues while keeping the proles from thinking about their own wretched condition. To add to the irony, Winston knows that the lotto prizes are generally fictitious.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Characterization Section -->
+            <div class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2>👤 Characterization & Psychology</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="question-item">
+                        <div class="question">
+                            Why is the memory of the prostitute so frustrating for Winston?
+                            <span class="chapter-badge">Chapter VI</span>
+                        </div>
+                        <button class="reveal-btn" onclick="toggleAnswer(this)">Reveal Answer</button>
+                        <div class="answer">
+                            It is fairly clear that the fact that Winston has not been able to find sexual release in the three years since that episode makes the memory so painful to him.
+                        </div>
+                    </div>
+
+                    <div class="question-item">
+                        <div class="question">
+                            Why does Winston purchase the piece of coral?
+                            <span class="chapter-badge">Chapter VIII</span>
+                        </div>
+                        <button class="reveal-btn" onclick="toggleAnswer(this)">Reveal Answer</button>
+                        <div class="answer">
+                            The chief attraction appears to be "the air it seemed to possess of belonging to an age quite different from the present one". This shows the level of dissatisfaction that Winston has with his current state of existence.
+                        </div>
+                    </div>
+
+                    <div class="question-item">
+                        <div class="question">
+                            Why is it ironic that Winston chooses not to buy the picture on the wall?
+                            <span class="chapter-badge">Chapter VIII</span>
+                        </div>
+                        <button class="reveal-btn" onclick="toggleAnswer(this)">Reveal Answer</button>
+                        <div class="answer">
+                            Behind this picture is the telescreen that records his trysts with Julia.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Irony & Satire Section -->
+            <div class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2>⚡ Irony & Satire</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="question-item">
+                        <div class="question">
+                            Why is it ironic that the proles get so outraged by a shortage of cooking pots?
+                            <span class="chapter-badge">Chapter VII</span>
+                        </div>
+                        <button class="reveal-btn" onclick="toggleAnswer(this)">Reveal Answer</button>
+                        <div class="answer">
+                            From Winston's perspective, the Inner Party has made so many other, more important, areas of life unpleasant that cooking pots seem a trifle. The proles are not sufficiently educated to see this, though.
+                        </div>
+                    </div>
+
+                    <div class="question-item">
+                        <div class="question">
+                            What is ironic about the Party's claims that, before the Revolution, children had been sold into factories at age six?
+                            <span class="chapter-badge">Chapter VII</span>
+                        </div>
+                        <button class="reveal-btn" onclick="toggleAnswer(this)">Reveal Answer</button>
+                        <div class="answer">
+                            Six is the age at which the Party begins to institutionalize its children.
+                        </div>
+                    </div>
+
+                    <div class="question-item">
+                        <div class="question">
+                            How is the Party interaction at the Community Centre compared to a machine?
+                            <span class="chapter-badge">Chapter VIII</span>
+                        </div>
+                        <button class="reveal-btn" onclick="toggleAnswer(this)">Reveal Answer</button>
+                        <div class="answer">
+                            This ironic comparison of human intercourse to a mechanized process appears as "creaking camaraderie oiled by gin". Without the gin, it seems, even these desultory evenings would fall apart.
+                        </div>
+                    </div>
+
+                    <div class="question-item">
+                        <div class="question">
+                            What is the effect of the old man's complaints about the change from pints to half-liters of beer?
+                            <span class="chapter-badge">Chapter VIII</span>
+                        </div>
+                        <button class="reveal-btn" onclick="toggleAnswer(this)">Reveal Answer</button>
+                        <div class="answer">
+                            The effect is highly ironic. If one considers the drastic changes that have taken in place in England during this man's life, the fact that the size of his beer glass has changed slightly, and that this is his main outrage, shows how vastly inferior, intellectually, the vast majority of society is, in Winston's perspective.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Literary Devices Section -->
+            <div class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2>📚 Literary Devices & Foreshadowing</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="question-item">
+                        <div class="question">
+                            Identify the foreshadowing in Chapter VII.
+                            <span class="chapter-badge">Chapter VII</span>
+                        </div>
+                        <button class="reveal-btn" onclick="toggleAnswer(this)">Reveal Answer</button>
+                        <div class="answer">
+                            Winston thinks that "[i]n the end the Party would announce that two and two made five, and you would have to believe it." Before the end of his rehabilitation with O'Brien, Winston does accept this as truth.
+                        </div>
+                    </div>
+
+                    <div class="question-item">
+                        <div class="question">
+                            What is the effect of the whiff of genuine coffee at the beginning of this section?
+                            <span class="chapter-badge">Chapter VIII</span>
+                        </div>
+                        <button class="reveal-btn" onclick="toggleAnswer(this)">Reveal Answer</button>
+                        <div class="answer">
+                            This is one of many clues throughout the book, culminating in the glass of wine in O'Brien's apartment, that there is a secret part of society that still has an enjoyable quality of life.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Literary Concept: Irony -->
+            <div class="literary-concept">
+                <h2>📖 Literary Concept: Irony</h2>
+                
+                <p style="color: #555;"><strong>Definition:</strong> Irony is a literary device where there is a contrast between expectation and reality, or between what is said and what is meant. In literature, irony creates deeper meaning by highlighting contradictions and prompting readers to think critically about the text.</p>
+
+                <h3>Types of Irony in 1984:</h3>
+
+                <div class="example-box">
+                    <strong>1. Situational Irony</strong> - When the outcome is opposite to what is expected
+                    <p style="margin-top: 10px; color: #555;">
+                        <strong>Example from Chapter VII:</strong> The Party claims that before the Revolution, children were sold into factories at age six as a criticism of the past. However, the irony is that six is exactly the age at which the Party begins to institutionalize its own children. The Party condemns historical practices while engaging in similar control mechanisms themselves.
+                    </p>
+                </div>
+
+                <div class="example-box">
+                    <strong>2. Dramatic Irony</strong> - When the reader knows something the character doesn't
+                    <p style="margin-top: 10px; color: #555;">
+                        <strong>Example from Chapter VIII:</strong> Winston doesn't buy the picture on the wall because he's being cautious about his purchases. The reader later discovers that behind this very picture is the telescreen that will record his meetings with Julia—the ultimate surveillance tool he was trying to avoid.
+                    </p>
+                </div>
+
+                <div class="example-box">
+                    <strong>3. Verbal Irony</strong> - Saying one thing but meaning another
+                    <p style="margin-top: 10px; color: #555;">
+                        <strong>Example from Chapter VIII:</strong> The Party describes its community gatherings as "camaraderie," but Winston sees them as a "creaking camaraderie oiled by gin"—suggesting that without alcohol, even these forced social interactions would completely fail. The word "camaraderie" ironically describes what is actually mechanical and artificial.
+                    </p>
+                </div>
+
+                <h3>Why Orwell Uses Irony:</h3>
+                <p style="margin-top: 10px; color: #555;">
+                    Orwell employs irony throughout <em>1984</em> to expose the hypocrisy and absurdity of totalitarian systems. By highlighting contradictions between the Party's rhetoric and reality, he forces readers to question authority and recognize manipulation. The ironic situations help readers understand Winston's frustration and disillusionment with a society built on lies and contradictions.
+                </p>
+
+                <div class="example-box" style="margin-top: 20px; border-left-color: #7ba3d1;">
+                    <strong>Critical Thinking Exercise:</strong>
+                    <p style="margin-top: 10px; color: #555;">
+                        Consider the irony in how Winston's job involves rewriting history to make Party statistics appear accurate. How does this professional role create irony in his personal quest for truth? What does this suggest about the possibility of rebellion in such a system?
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Interactive Study Guide for George Orwell's <em>1984</em></p>
+            <p style="margin-top: 10px;">Click section headers to expand/collapse • Click "Reveal Answer" to see responses</p>
+        </footer>
+    </div>
+
+    <script>
+        function toggleSection(header) {
+            const section = header.parentElement;
+            section.classList.toggle('active');
+        }
+
+        function toggleAnswer(button) {
+            const answer = button.nextElementSibling;
+            answer.classList.toggle('show');
+            
+            if (answer.classList.contains('show')) {
+                button.textContent = 'Hide Answer';
+                button.style.background = '#9b89c7';
+            } else {
+                button.textContent = 'Reveal Answer';
+                button.style.background = '#7ba3d1';
+            }
+        }
+
+        // Initialize first section as open
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('1984 Reading Questions loaded successfully');
+        });
+    </script>
+</body>
+</html>
